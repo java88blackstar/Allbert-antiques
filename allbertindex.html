@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Allbert Antiques | Антикварная площадка Смоленск</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        body {
+            background: #f5efe7;
+            color: #2c2418;
+        }
+
+        .header {
+            background: #1e2a2f;
+            color: #e9d6b0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #c5b58b;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: #c9aa5f;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            color: #1e2a2f;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #c9aa5f;
+            color: #e9d6b0;
+        }
+        .btn-outline:hover {
+            background: #c9aa5f;
+            color: #1e2a2f;
+        }
+        .btn:hover {
+            background: #b58c3a;
+            transform: scale(1.02);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Карточка антиквара */
+        .owner-card {
+            background: linear-gradient(135deg, #fff8f0 0%, #f3ecdf 100%);
+            border-radius: 32px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2cfb0;
+        }
+        .owner-photo-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+        .owner-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #c9aa5f;
+            background: #ddd0bb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .photo-overlay {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #c9aa5f;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .photo-overlay:hover {
+            background: #b58c3a;
+            transform: scale(1.05);
+        }
+        .owner-info {
+            flex: 1;
+        }
+        .owner-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e2a2f;
+            margin-bottom: 0.5rem;
+        }
+        .owner-title {
+            color: #b47c2e;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .owner-phone {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        .owner-phone a {
+            color: #1e2a2f;
+            text-decoration: none;
+            background: #e9d6b0;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .owner-phone a:hover {
+            background: #c9aa5f;
+            color: white;
+        }
+        .owner-desc {
+            color: #5e4b34;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+        }
+
+        .showcase-title {
+            font-size: 2rem;
+            border-left: 6px solid #c9aa5f;
+            padding-left: 1rem;
+            margin: 1.5rem 0 1.5rem 0;
+            font-weight: 500;
+        }
+
+        .antiques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #e2d8cc;
+            display: block;
+        }
+
+        .card-info {
+            padding: 1.2rem;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+        }
+        .card-desc {
+            color: #5e4b34;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+            line-height: 1.3;
+        }
+        .card-price {
+            font-weight: bold;
+            color: #b47c2e;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: #1e2a2f;
+            color: #e9d6b0;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .contact-btn:hover {
+            background: #c9aa5f;
+            color: #1e2a2f;
+        }
+
+        /* Админ-панель (скрыта по умолчанию) */
+        .admin-panel {
+            background: #fff8f0;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid #e2cfb0;
+            display: none;
+        }
+        .admin-panel.show {
+            display: block;
+        }
+        .admin-title {
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd0bb;
+            border-radius: 20px;
+            font-size: 1rem;
+            background: white;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .submit-btn {
+            background: #1e2a2f;
+            color: #e9d6b0;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            width: auto;
+        }
+        .delete-btn {
+            background: #8b5a2b;
+            margin-left: 0.5rem;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .modal-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .modal-contact-btn {
+            display: inline-block;
+            background: #c9aa5f;
+            color: #1e2a2f;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1e2a2f;
+            color: #b9aa85;
+            margin-top: 2rem;
+        }
+
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .login-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 32px;
+            width: 300px;
+            text-align: center;
+        }
+        .login-box input {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+        .admin-badge {
+            background: #c9aa5f;
+            color: #1e2a2f;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .owner-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <h1>🏺 ALLBERT ANTIQUES</h1>
+        <p>Смоленск • Антикварная площадка</p>
+    </div>
+    <div class="nav-buttons">
+        <button class="btn-outline btn" id="adminLoginBtn">🔐 Администратор</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Карточка антиквара -->
+    <div class="owner-card">
+        <div class="owner-photo-wrapper" id="photoUploadTrigger">
+            <img id="ownerAvatar" class="owner-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c9aa5f'/%3E%3Ctext x='50' y='55' font-size='40' text-anchor='middle' fill='white' font-family='Arial'%3E📷%3C/text%3E%3C/svg%3E" alt="Антиквар">
+            <div class="photo-overlay" id="uploadPhotoBtn">📸</div>
+        </div>
+        <div class="owner-info">
+            <div class="owner-name">Александр Альбертович</div>
+            <div class="owner-title">Основатель Allbert Antiques • Антиквар с 15-летним стажем</div>
+            <div class="owner-phone">
+                <a href="tel:+79858739633">📞 +7 985 873-96-33</a>
+            </div>
+            <div class="owner-desc">
+                Добро пожаловать в мир старины! Я лично отбираю каждый предмет, гарантирую подлинность и честную оценку.
+                По всем вопросам звоните мне — помогу найти уникальные вещи и организовать сделку.
+            </div>
+        </div>
+    </div>
+
+    <!-- Витрина -->
+    <div class="showcase-title">✨ Антикварная витрина</div>
+    <div id="antiquesGrid" class="antiques-grid"></div>
+
+    <!-- Админ-панель (скрыта) -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-title">
+            <span>🖼️ Управление витриной</span>
+            <span class="admin-badge">Администратор</span>
+        </div>
+        <form id="addItemForm">
+            <div class="form-group">
+                <input type="text" id="itemTitle" placeholder="Название предмета" required>
+            </div>
+            <div class="form-group">
+                <textarea id="itemDesc" rows="2" placeholder="Описание: материал, эпоха, состояние..."></textarea>
+            </div>
+            <div class="form-row">
+                <input type="text" id="itemPrice" placeholder="Цена (₽)" required>
+                <input type="text" id="itemSellerName" placeholder="Имя продавца (для вас, клиент не увидит)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="itemImage" placeholder="Ссылка на фото (URL) или оставьте пустым">
+            </div>
+            <button type="submit" class="btn submit-btn">➕ Добавить лот</button>
+        </form>
+        <div style="margin-top: 1rem;">
+            <h4 style="margin-bottom: 0.5rem;">🗑️ Управление лотами:</h4>
+            <div id="adminItemsList"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>🏛️ Allbert Antiques — Антикварная площадка Смоленск | По всем вопросам звоните +7 985 873-96-33</p>
+    <p style="font-size: 0.7rem;">© 2026 Все права защищены</p>
+</footer>
+
+<!-- Модальное окно для клиентов -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" class="modal-img" src="" alt="деталь">
+        <h2 id="modalTitle" style="margin-top: 1rem;"></h2>
+        <p id="modalDesc" style="margin: 0.5rem 0;"></p>
+        <p id="modalPrice" style="font-weight: bold; font-size: 1.5rem; color:#b47c2e;"></p>
+        <a href="tel:+79858739633" class="modal-contact-btn">📞 Позвонить по вопросу покупки</a>
+        <p style="margin-top: 0.8rem; font-size:0.75rem; color:#7f6b51;">Все сделки проходят через площадку Allbert Antiques</p>
+    </div>
+</div>
+
+<script>
+    // ПАРОЛЬ (смени на свой!)
+    const ADMIN_PASSWORD = "allbert2026";
+    
+    let antiques = [];
+    let isAdmin = false;
+    const STORAGE_KEY = 'allbert_antiques';
+    const AVATAR_KEY = 'allbert_avatar';
+
+    function loadAvatar() {
+        const saved = localStorage.getItem(AVATAR_KEY);
+        if (saved) document.getElementById('ownerAvatar').src = saved;
+    }
+
+    function saveAvatar(imageData) {
+        localStorage.setItem(AVATAR_KEY, imageData);
+        document.getElementById('ownerAvatar').src = imageData;
+    }
+
+    function saveToLocal() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(antiques));
+    }
+
+    function loadData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            antiques = JSON.parse(stored);
+        } else {
+            antiques = [
+                {
+                    id: Date.now() + 1,
+                    title: "Самовар тульский, медь, 1890-е",
+                    description: "Латунный самовар, клеймо 'Братья Шемарины', объём 5 л. Состояние отличное.",
+                    price: 28500,
+                    sellerName: "Антикварная лавка Allbert",
+                    imageUrl: "https://avatars.mds.yandex.net/i?id=0d7bfe2679edc2bcb73e25f0b7c543d04c9d3864-8497301-images-thumbs&n=13"
+                },
+                {
+                    id: Date.now() + 2,
+                    title: "Икона 'Спас Нерукотворный', XIX век",
+                    description: "Дерево, левкас, масло. Размер 22х18 см. Реставрирована.",
+                    price: 45000,
+                    sellerName: "Смоленский коллекционер",
+                    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Spas_Nerukotvornyy_XVI.jpg/800px-Spas_Nerukotvornyy_XVI.jpg"
+                },
+                {
+                    id: Date.now() + 3,
+                    title: "Чернильный прибор, бронза, Франция",
+                    description: "Эпоха Наполеона III, чернильница с подсвечниками. Клеймо мастерской.",
+                    price: 67800,
+                    sellerName: "Allbert Antiques",
+                    imageUrl: "https://cdn.culture.ru/images/7c6a0a6b-aa33-5e98-9e3c-2e05dbea6b82"
+                }
+            ];
+            saveToLocal();
+        }
+        renderGrid();
+        if (isAdmin) renderAdminList();
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById('antiquesGrid');
+        if (!grid) return;
+        if (antiques.length === 0) {
+            grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">Скоро здесь появятся новые антикварные предметы</div>';
+            return;
+        }
+        grid.innerHTML = '';
+        antiques.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.addEventListener('click', () => openModal(item));
+            const imgSrc = item.imageUrl && item.imageUrl.trim() ? item.imageUrl : 'https://via.placeholder.com/300x200?text=Antique';
+            card.innerHTML = `
+                <img class="card-img" src="${imgSrc}" alt="${escapeHtml(item.title)}" onerror="this.src='https://via.placeholder.com/300x200?text=Фото+не+загружено'">
+                <div class="card-info">
+                    <div class="card-title">${escapeHtml(item.title)}</div>
+                    <div class="card-desc">${escapeHtml(item.description.substring(0, 80))}${item.description.length > 80 ? '…' : ''}</div>
+                    <div class="card-price">${formatPrice(item.price)} ₽</div>
+                    <div class="contact-btn">📞 Связаться по покупке</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function renderAdminList() {
+        const container = document.getElementById('adminItemsList');
+        if (!container || !isAdmin) return;
+        if (antiques.length === 0) {
+            container.innerHTML = '<p>Нет лотов</p>';
+            return;
+        }
+        container.innerHTML = '<div style="display:flex; flex-direction:column; gap:0.5rem;">';
+        antiques.forEach(item => {
+            container.innerHTML += `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:white; padding:0.5rem 1rem; border-radius:20px;">
+                    <span><strong>${escapeHtml(item.title)}</strong> — ${formatPrice(item.price)} ₽<br><small style="color:#7f6b51;">Продавец: ${escapeHtml(item.sellerName)}</small></span>
+                    <button onclick="deleteItem(${item.id})" class="btn" style="background:#8b5a2b; padding:0.3rem 0.8rem;">🗑️</button>
+                </div>
+            `;
+        });
+        container.innerHTML += '</div>';
+    }
+
+    function deleteItem(id) {
+        if (confirm('Удалить этот лот?')) {
+            antiques = antiques.filter(item => item.id !== id);
+            saveToLocal();
+            renderGrid();
+            if (isAdmin) renderAdminList();
+        }
+    }
+
+    function openModal(item) {
+        const modal = document.getElementById('detailModal');
+        document.getElementById('modalImg').src = item.imageUrl && item.imageUrl.trim() ? item.imageUrl : 'https://via.placeholder.com/400x300?text=Раритет';
+        document.getElementById('modalTitle').innerText = item.title;
+        document.getElementById('modalDesc').innerText = item.description;
+        document.getElementById('modalPrice').innerText = formatPrice(item.price) + ' ₽';
+        modal.style.display = 'flex';
+    }
+
+    function addAntique(e) {
+        e.preventDefault();
+        if (!isAdmin) {
+            alert('Доступ только у администратора');
+            return;
+        }
+        const title = document.getElementById('itemTitle').value.trim();
+        const desc = document.getElementById('itemDesc').value.trim();
+        const priceRaw = document.getElementById('itemPrice').value.trim();
+        const sellerName = document.getElementById('itemSellerName').value.trim();
+        let imageUrl = document.getElementById('itemImage').value.trim();
+        if (!title) { alert('Введите название'); return; }
+        const price = parseInt(priceRaw);
+        if (isNaN(price) || price <= 0) { alert('Введите цену'); return; }
+        if (!imageUrl) imageUrl = 'https://via.placeholder.com/400x250?text=Allbert+Antiques';
+        const newItem = {
+            id: Date.now(),
+            title: title,
+            description: desc || 'Без описания',
+            price: price,
+            sellerName: sellerName || 'Антиквар',
+            imageUrl: imageUrl,
+        };
+        antiques.unshift(newItem);
+        saveToLocal();
+        renderGrid();
+        if (isAdmin) renderAdminList();
+        document.getElementById('addItemForm').reset();
+        alert('✅ Лот добавлен!');
+    }
+
+    function formatPrice(price) {
+        return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Админ-логин
+    function showAdminLogin() {
+        const overlay = document.createElement('div');
+        overlay.className = 'login-overlay';
+        overlay.innerHTML = `
+            <div class="login-box">
+                <h3>🔐 Вход для администратора</h3>
+                <input type="password" id="adminPasswordInput" placeholder="Введите пароль">
+                <button id="loginSubmitBtn" class="btn" style="width:100%;">Войти</button>
+                <button id="loginCloseBtn" class="btn-outline btn" style="width:100%; margin-top:0.5rem;">Отмена</button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        document.getElementById('loginSubmitBtn').onclick = () => {
+            const pass = document.getElementById('adminPasswordInput').value;
+            if (pass === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.getElementById('adminPanel').classList.add('show');
+                renderAdminList();
+                overlay.remove();
+                alert('Добро пожаловать, администратор!');
+            } else {
+                alert('Неверный пароль');
+            }
+        };
+        document.getElementById('loginCloseBtn').onclick = () => overlay.remove();
+    }
+
+    // Загрузка фото антиквара (только для админа)
+    function setupAvatarUpload() {
+        const uploadBtn = document.getElementById('uploadPhotoBtn');
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        uploadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isAdmin) {
+                alert('Только администратор может менять фото');
+                return;
+            }
+            fileInput.click();
+        });
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    saveAvatar(event.target.result);
+                    alert('Фото сохранено!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    document.getElementById('adminLoginBtn').onclick = showAdminLogin;
+    document.getElementById('addItemForm').addEventListener('submit', addAntique);
+    document.querySelector('.close-modal')?.addEventListener('click', () => {
+        document.getElementById('detailModal').style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('detailModal');
+        if (e.target === modal) modal.style.display = 'none';
+    });
+
+    loadAvatar();
+    setupAvatarUpload();
+    loadData();
+    window.deleteItem = deleteItem;
+</script>
+</body>
+</html>
